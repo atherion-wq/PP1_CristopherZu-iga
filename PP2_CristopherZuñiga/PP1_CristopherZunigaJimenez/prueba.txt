@@ -1,85 +1,189 @@
+val int global Ͱ 10»
+val float globalFloat Ͱ 1.5»
+val int datosʃ:5:ʅ Ͱ ¿:10,20,30,40,50:?»
+val float decimalesʃ:3:ʅ Ͱ ¿:1.5,2.5,3.5:?»
+val string saludo Ͱ "Mensaje global"»
 
-val int numero»
-val int g»
-val float ff»
- float func1 є: char x22,char x23 :э  ¿:
-	val string sssͰ"Hola"»
-	numero Ͱ 20 + 21» val char letraͰ'a'» val float h»
-	g Ͱ numero++ * 10 + 24 // 44 pot 88 mod numero--»
-	h Ͱ 4.4 * func1 є:letra,'b':э / 9.9 - 6.7»
-	write є: numero :э »
-	ff Ͱ-0.01»
-	val char _miChar_Ͱ'!' »
-	val int _x30_Ͱ-1»
-	val bool _x40_Ͱfalse»
-	val int _x50_ʃ:2:ʅ Ͱ ¿:4,5:?»
-	_x50_ʃ:1+0:ʅ Ͱ -9999»
-	val float _x502_ʃ:4:ʅ Ͱ ¿:5.5,6.4,7.7,8.8:?»
-	write є: "1****" :э »
-	ff Ͱ _x502_ʃ:_x30_ - 2:ʅ * func1 є:letra,'c':э»
-	val string _x503_Ͱ"Hola a todos los que estʃ:a:ʅ haciendo un compilador nuevo¿:n"»
-	write є: _x503_ :э »
-	if є: є:ʃ:numero:ʅ<=ʃ:45:ʅ:э λ є:ʃ:ff:ʅ>ʃ:5.6:ʅ:э :э  ¿:
-		val int y1»
-		write є: "2****" :э »
-		if є: Σ є: є:ʃ:ff:ʅ>ʃ:5.6:ʅ:э θ є:ʃ:numero:ʅ>ʃ:45:ʅ:э :э:э  ¿: 
-			val int y»
-			val char ch33Ͱ'a'»
-			write є: "22****22" :э »
-		:?
-		write є: "2****" :э »
-		val char ch33Ͱ'a'»
-	 :?
-	elif є: ʃ:44.55:ʅ < ʃ:ff:ʅ:э ¿: 
-		write є: "3****" :э »
-		val int y2Ͱ45»
-		val string str2Ͱ"dddfffddd"»
-		while є:є:false:э λ є:_x40_:э:э  ¿: 
-			write є: _x503_ :э »
-			write є: "4!!!!!!!!!!!!!!!!!" :э »
-				for є:val int numSS Ͱ 0 , ʃ:numSS:ʅ<ʃ:7:ʅ , numSS++:э¿:
-					writeє:numSS:э»
-				:?
-			write є: "4!!!!!!!!!!!!!!!!!" :э »
-		
-		:?
-		write є: "3****" :э »
-	 :?
-	 else
-	 ¿:
-		write є: "4****" :э »
-	 :?
-	 if є: ʃ:444.555:ʅ < ʃ:ff:ʅ:э¿:
-		write є: "5****" :э »
-	 :?
-	 else
-	 ¿:
-		write є: "6****" :э »
-	 :?
-	
-	write є: "Hola mundo" :э »
-	return -5.6 / ff * func1 є:letra,'d':э»
- :?  
+int factorial є: int n :э ¿:
+    if є: ʃ:n:ʅ <= ʃ:1:ʅ :э ¿:
+        return 1»
+    :?
+    return n * factorial є: n - 1 :э»
+:?
 
- int _func2_  є: float _b1_, int _i1_ :э   ¿: 
-	val int j » 
-	return _i1_»
-  :?  
+int sumarSeis є: int a, int b, int c, int d, int e, int f :э ¿:
+    return a + b + c + d + e + f»
+:?
 
-bool _func3_  є:  :э   ¿: 
-	val string _b1_»
-	return true» 
-  :?
- 
+float doble є: float valor :э ¿:
+    return valor * 2.0»
+:?
 
-void principal є::э  ¿: 
+char devolverChar є: char caracter :э ¿:
+    return caracter»
+:?
 
-	val char miCharͰ'!'»
-	val string str1Ͱ"Mi string 1"»
-	val float fl1Ͱ56.6»
-	val int in1Ͱ10»
-	val bool bl0 Ͱ ʃ:6.7:ʅ != ʃ:8.9:ʅ» 
-	val int _x50_ʃ:2:ʅ Ͱ ¿:4,5:?»
-	in1 Ͱ 0 + _func2_ є: func1є:miChar,'e':э * 5.5 , in1 // _x50_ʃ:0:ʅ :э + 0 »
+bool positivo є: int valor :э ¿:
+    return ʃ:valor:ʅ > ʃ:0:ʅ»
+:?
 
- :? 
+int tocarGlobal є: :э ¿:
+    global Ͱ global + 1»
+    return global»
+:?
+
+int mostrarTexto є: string texto :э ¿:
+    write є: texto :э»
+    return 0»
+:?
+
+void principal є: :э ¿:
+    val int entrada»
+    val float entradaFloat»
+    val char entradaChar»
+    write є: "Ingrese un entero:" :э»
+    read є: entrada :э»
+    write є: "Ingrese un float:" :э»
+    read є: entradaFloat :э»
+    write є: "Ingrese un char:" :э»
+    read є: entradaChar :э»
+
+    write є: "=== Entrada conservada: entero y float ===" :э»
+    write є: entrada :э»
+    write є: entradaFloat :э»
+    val char copiaChar Ͱ devolverChar є: entradaChar :э»
+    val bool mismoChar Ͱ ʃ:copiaChar:ʅ == ʃ:entradaChar:ʅ»
+    write є: "Char conservado, esperado 1:" :э»
+    write є: mismoChar :э»
+
+    write є: "=== Aritmetica: esperado 36, -3, 81, -2, 1.25, -3 ===" :э»
+    val int calculo Ͱ є: 4 + 5 :э * є: 7 - 3 :э»
+    write є: calculo :э»
+    calculo Ͱ -8 + 5»
+    write є: calculo :э»
+    calculo Ͱ 3 pot 4»
+    write є: calculo :э»
+    calculo Ͱ -17 mod 5»
+    write є: calculo :э»
+    val float cociente Ͱ 5.0 / 4.0»
+    write є: cociente :э»
+    val int piso Ͱ -5.5 // 2.0»
+    write є: piso :э»
+
+    write є: "=== Posfijos: esperado 5, 5, 1.5, 1.5 ===" :э»
+    val int contador Ͱ 5»
+    val int anterior Ͱ contador++»
+    write є: anterior :э»
+    contador--»
+    write є: contador :э»
+    val float contadorFloat Ͱ 1.5»
+    val float anteriorFloat Ͱ contadorFloat++»
+    write є: anteriorFloat :э»
+    contadorFloat--»
+    write є: contadorFloat :э»
+
+    write є: "=== Funciones: esperado 720, 21, 10, 21, 13, 1 ===" :э»
+    val int fact Ͱ factorial є: 6 :э»
+    write є: fact :э»
+    val int seis Ͱ sumarSeis є: 1,2,3,4,5,6 :э»
+    write є: seis :э»
+    val float anidada Ͱ doble є: doble є: 2.5 :э :э»
+    write є: anidada :э»
+    val int conservado Ͱ global + tocarGlobal є: :э»
+    | global era 10: se conserva 10 y la llamada devuelve 11.
+    write є: "La siguiente suma debe dar 21:" :э»
+    write є: conservado :э»
+    global Ͱ 12»
+    val int cambiado Ͱ tocarGlobal є: :э»
+    write є: cambiado :э»
+    val bool signo Ͱ positivo є: fact :э»
+    write є: signo :э»
+
+    write є: "=== Arreglos: esperado 30, 99, 0, 14, 7.0 ===" :э»
+    val int indice Ͱ 2»
+    val int lecturaElemento Ͱ datosʃ:indice:ʅ»
+    write є: lecturaElemento :э»
+    datosʃ:indice:ʅ Ͱ 99»
+    lecturaElemento Ͱ datosʃ:indice:ʅ»
+    write є: lecturaElemento :э»
+    val int localesʃ:4:ʅ Ͱ ¿:6,7:?»
+    lecturaElemento Ͱ localesʃ:3:ʅ»
+    write є: lecturaElemento :э»
+    localesʃ:0:ʅ Ͱ localesʃ:1:ʅ * 2»
+    lecturaElemento Ͱ localesʃ:0:ʅ»
+    write є: lecturaElemento :э»
+    val float elemento Ͱ doble є: decimalesʃ:indice:ʅ :э»
+    write є: elemento :э»
+    val float localesFloatʃ:2:ʅ Ͱ ¿:1.0,2.0:?»
+    localesFloatʃ:1:ʅ Ͱ entradaFloat»
+    write є: "Elemento actualizado con el float ingresado:" :э»
+    elemento Ͱ localesFloatʃ:1:ʅ»
+    write є: elemento :э»
+
+    write є: "=== Comparaciones: seis resultados 1 ===" :э»
+    val bool comparacion Ͱ ʃ:2:ʅ < ʃ:3:ʅ»
+    write є: comparacion :э»
+    comparacion Ͱ ʃ:3:ʅ <= ʃ:3:ʅ»
+    write є: comparacion :э»
+    comparacion Ͱ ʃ:4.0:ʅ > ʃ:3.0:ʅ»
+    write є: comparacion :э»
+    comparacion Ͱ ʃ:4.0:ʅ >= ʃ:4.0:ʅ»
+    write є: comparacion :э»
+    comparacion Ͱ ʃ:4:ʅ == ʃ:4.0:ʅ»
+    write є: comparacion :э»
+    comparacion Ͱ ʃ:4:ʅ != ʃ:5:ʅ»
+    write є: comparacion :э»
+    write є: "=== Logica: esperado 0, 1, 1 ===" :э»
+    val bool logica Ͱ є: true :э λ є: false :э»
+    write є: logica :э»
+    logica Ͱ є: true :э θ є: false :э»
+    write є: logica :э»
+    logica Ͱ Σ є: false :э»
+    write є: logica :э»
+
+    write є: "=== Debe elegir elif ===" :э»
+    if є: ʃ:fact:ʅ < ʃ:0:ʅ :э ¿:
+        write є: "ERROR: if" :э»
+    :?
+    elif є: ʃ:fact:ʅ == ʃ:720:ʅ :э ¿:
+        write є: "Correcto: elif" :э»
+    :?
+    else ¿:
+        write є: "ERROR: else" :э»
+    :?
+
+    write є: "=== Ciclos: esperado 6, 3, 1.5 ===" :э»
+    val int suma Ͱ 0»
+    for є: val int i Ͱ 0, ʃ:i:ʅ < ʃ:3:ʅ, i++ :э ¿:
+        for є: val int j Ͱ 0, ʃ:j:ʅ < ʃ:4:ʅ, j++ :э ¿:
+            if є: ʃ:j:ʅ == ʃ:2:ʅ :э ¿:
+                break»
+            :?
+            suma Ͱ suma + 1»
+        :?
+    :?
+    write є: suma :э»
+    val int vueltas Ͱ 0»
+    while є: true :э ¿:
+        vueltas++»
+        if є: ʃ:vueltas:ʅ == ʃ:3:ʅ :э ¿:
+            break»
+        :?
+    :?
+    write є: vueltas :э»
+    val float paso Ͱ 0.0»
+    while є: ʃ:paso:ʅ < ʃ:1.5:ʅ :э ¿:
+        paso Ͱ paso + 0.5»
+    :?
+    write є: paso :э»
+
+    write є: "=== Cadenas ===" :э»
+    mostrarTexto є: saludo :э»
+    val string texto Ͱ "Texto local"»
+    mostrarTexto є: texto :э»
+    texto Ͱ "Texto actualizado"»
+    write є: texto :э»
+    write є: "FIN: prueba completada" :э»
+:?
+
+

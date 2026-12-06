@@ -1,190 +1,388 @@
-data#numero#int
-data#g#int
-data#ff#float
-func#begin#func1#float
-param#x22#char x22
-param#x23#char x23
-data#sss#string
-sss = "Hola"
-t1 = 20 + 21
-numero = t1
-data#letra#char
-letra = 'a'
-data#h#float
-t2 = numero
-numero = t2 + 1
-t3 = 10 + 24
-t4 = t2 * t3
-t5 = 44 pot 88
-t6 = t4 // t5
-t7 = numero
-numero = t7 - 1
-t8 = t6 mod t7
-g = t8
-t9 = letra
-param#letra#char t9
-param#'b'#char 'b'
-t10 = call func1, 2
-t11 = 4.4 * t10
-t12 = 9.9 - 6.7
-t13 = t11 / t12
-h = t13
-write numero
-ff = -0.01
-data#_miChar_#char
-_miChar_ = '!'
-data#_x30_#int
-_x30_ = -1
-data#_x40_#bool
-_x40_ = false
-data#_x50_#int[2]
-_x50_[0] = 4
-_x50_[1] = 5
-t14 = 1 + 0
-if t14 < 0 goto L1
-if t14 >= 2 goto L1
-goto L2
+data#global#int
+global = 10
+data#globalFloat#float
+globalFloat = 1.5
+data#datos#int[5]
+datos[0] = 10
+datos[1] = 20
+datos[2] = 30
+datos[3] = 40
+datos[4] = 50
+data#decimales#float[3]
+decimales[0] = 1.5
+decimales[1] = 2.5
+decimales[2] = 3.5
+data#saludo#string
+saludo = "Mensaje global"
+func#begin#factorial#int
+param#in#n#int n
+t1 = n <= 1
+ifFalse t1 goto L1
+return 1
 L1:
-halt
+t2 = n
+t3 = n - 1
+param#out#t3#int t3
+t4 = call factorial, 1
+t5 = t2 * t4
+return t5
+func#end#factorial#int
+func#begin#sumarSeis#int
+param#in#a#int a
+param#in#b#int b
+param#in#c#int c
+param#in#d#int d
+param#in#e#int e
+param#in#f#int f
+t6 = a + b
+t7 = t6 + c
+t8 = t7 + d
+t9 = t8 + e
+t10 = t9 + f
+return t10
+func#end#sumarSeis#int
+func#begin#doble#float
+param#in#valor#float valor
+t11 = valor * 2.0
+return t11
+func#end#doble#float
+func#begin#devolverChar#char
+param#in#caracter#char caracter
+return caracter
+func#end#devolverChar#char
+func#begin#positivo#bool
+param#in#valor.2#int valor.2
+t12 = valor.2 > 0
+return t12
+func#end#positivo#bool
+func#begin#tocarGlobal#int
+t13 = global + 1
+global = t13
+return global
+func#end#tocarGlobal#int
+func#begin#mostrarTexto#int
+param#in#texto#string texto
+write texto
+return 0
+func#end#mostrarTexto#int
+func#begin#principal#void
+data#entrada#int
+data#entradaFloat#float
+data#entradaChar#char
+write "Ingrese un entero (sugerido: 8):"
+read entrada
+write "Ingrese un float (sugerido: 2.5):"
+read entradaFloat
+write "Ingrese un char (sugerido: Z):"
+read entradaChar
+write "=== Entrada conservada: entero y float ==="
+write entrada
+write entradaFloat
+data#copiaChar#char
+param#out#entradaChar#char entradaChar
+t14 = call devolverChar, 1
+copiaChar = t14
+data#mismoChar#bool
+t15 = copiaChar == entradaChar
+mismoChar = t15
+write "Char conservado, esperado 1:"
+write mismoChar
+write "=== Aritmetica: esperado 36, -3, 81, -2, 1.25, -3 ==="
+data#calculo#int
+t16 = 4 + 5
+t17 = 7 - 3
+t18 = t16 * t17
+calculo = t18
+write calculo
+t19 = -8 + 5
+calculo = t19
+write calculo
+t20 = 3 pot 4
+calculo = t20
+write calculo
+t21 = -17 mod 5
+calculo = t21
+write calculo
+data#cociente#float
+t22 = 5.0 / 4.0
+cociente = t22
+write cociente
+data#piso#int
+t23 = -5.5 // 2.0
+piso = t23
+write piso
+write "=== Posfijos: esperado 5, 5, 1.5, 1.5 ==="
+data#contador#int
+contador = 5
+data#anterior#int
+t24 = contador
+contador = t24 + 1
+anterior = t24
+write anterior
+t25 = contador
+contador = t25 - 1
+write contador
+data#contadorFloat#float
+contadorFloat = 1.5
+data#anteriorFloat#float
+t26 = contadorFloat
+contadorFloat = t26 + 1
+anteriorFloat = t26
+write anteriorFloat
+t27 = contadorFloat
+contadorFloat = t27 - 1
+write contadorFloat
+write "=== Funciones: esperado 720, 21, 10, 21, 13, 1 ==="
+data#fact#int
+param#out#literal1#int 6
+t28 = call factorial, 1
+fact = t28
+write fact
+data#seis#int
+param#out#literal1#int 1
+param#out#literal2#int 2
+param#out#literal3#int 3
+param#out#literal4#int 4
+param#out#literal5#int 5
+param#out#literal6#int 6
+t29 = call sumarSeis, 6
+seis = t29
+write seis
+data#anidada#float
+param#out#literal1#float 2.5
+t30 = call doble, 1
+param#out#t30#float t30
+t31 = call doble, 1
+anidada = t31
+write anidada
+data#conservado#int
+t32 = global
+t33 = call tocarGlobal, 0
+t34 = t32 + t33
+conservado = t34
+write "La siguiente suma debe dar 21:"
+write conservado
+global = 12
+data#cambiado#int
+t35 = call tocarGlobal, 0
+cambiado = t35
+write cambiado
+data#signo#bool
+param#out#fact#int fact
+t36 = call positivo, 1
+signo = t36
+write signo
+write "=== Arreglos: esperado 30, 99, 0, 14, 7.0 ==="
+data#indice#int
+indice = 2
+data#lecturaElemento#int
+if indice < 0 goto L2
+if indice >= 5 goto L2
+goto L3
 L2:
-_x50_[t14] = -9999
-data#_x502_#float[4]
-_x502_[0] = 5.5
-_x502_[1] = 6.4
-_x502_[2] = 7.7
-_x502_[3] = 8.8
-write "1****"
-t15 = _x30_ - 2
-if t15 < 0 goto L3
-if t15 >= 4 goto L3
-goto L4
-L3:
 halt
-L4:
-t16 = _x502_[t15]
-t17 = letra
-param#letra#char t17
-param#'c'#char 'c'
-t18 = call func1, 2
-t19 = t16 * t18
-ff = t19
-data#_x503_#string
-_x503_ = "Hola a todos los que estʃ:a:ʅ haciendo un compilador nuevo¿:n"
-write _x503_
-t20 = numero <= 45
-t21 = ff > 5.6
-t22 = t20 λ t21
-ifFalse t22 goto L6
-data#y1#int
-write "2****"
-t23 = ff > 5.6
-t24 = numero > 45
-t25 = t23 θ t24
-t26 = Σ t25
-ifFalse t26 goto L7
-data#y#int
-data#ch33#char
-ch33 = 'a'
-write "22****22"
-L7:
-write "2****"
-data#ch33.2#char
-ch33.2 = 'a'
+L3:
+t37 = datos[indice]
+lecturaElemento = t37
+write lecturaElemento
+t38 = indice
+if t38 < 0 goto L4
+if t38 >= 5 goto L4
 goto L5
+L4:
+halt
+L5:
+datos[t38] = 99
+if indice < 0 goto L6
+if indice >= 5 goto L6
+goto L7
 L6:
-t27 = 44.55 < ff
-ifFalse t27 goto L8
-write "3****"
-data#y2#int
-y2 = 45
-data#str2#string
-str2 = "dddfffddd"
+halt
+L7:
+t39 = datos[indice]
+lecturaElemento = t39
+write lecturaElemento
+data#locales#int[4]
+locales[0] = 6
+locales[1] = 7
+if 3 < 0 goto L8
+if 3 >= 4 goto L8
+goto L9
+L8:
+halt
+L9:
+t40 = locales[3]
+lecturaElemento = t40
+write lecturaElemento
+if 0 < 0 goto L10
+if 0 >= 4 goto L10
+goto L11
+L10:
+halt
+L11:
+if 1 < 0 goto L12
+if 1 >= 4 goto L12
+goto L13
+L12:
+halt
+L13:
+t41 = locales[1]
+t42 = t41 * 2
+locales[0] = t42
+if 0 < 0 goto L14
+if 0 >= 4 goto L14
+goto L15
+L14:
+halt
+L15:
+t43 = locales[0]
+lecturaElemento = t43
+write lecturaElemento
+data#elemento#float
+if indice < 0 goto L16
+if indice >= 3 goto L16
+goto L17
+L16:
+halt
+L17:
+t44 = decimales[indice]
+param#out#t44#float t44
+t45 = call doble, 1
+elemento = t45
+write elemento
+data#localesFloat#float[2]
+localesFloat[0] = 1.0
+localesFloat[1] = 2.0
+if 1 < 0 goto L18
+if 1 >= 2 goto L18
+goto L19
+L18:
+halt
+L19:
+localesFloat[1] = entradaFloat
+write "Elemento actualizado con el float ingresado:"
+if 1 < 0 goto L20
+if 1 >= 2 goto L20
+goto L21
+L20:
+halt
+L21:
+t46 = localesFloat[1]
+elemento = t46
+write elemento
+write "=== Comparaciones: seis resultados 1 ==="
+data#comparacion#bool
+t47 = 2 < 3
+comparacion = t47
+write comparacion
+t48 = 3 <= 3
+comparacion = t48
+write comparacion
+t49 = 4.0 > 3.0
+comparacion = t49
+write comparacion
+t50 = 4.0 >= 4.0
+comparacion = t50
+write comparacion
+t51 = 4 == 4.0
+comparacion = t51
+write comparacion
+t52 = 4 != 5
+comparacion = t52
+write comparacion
+write "=== Logica: esperado 0, 1, 1 ==="
+data#logica#bool
+t53 = true λ false
+logica = t53
+write logica
+t54 = true θ false
+logica = t54
+write logica
+t55 = Σ false
+logica = t55
+write logica
+write "=== Debe elegir elif ==="
+t56 = fact < 0
+ifFalse t56 goto L23
+write "ERROR: if"
+goto L22
+L23:
+t57 = fact == 720
+ifFalse t57 goto L24
+write "Correcto: elif"
+goto L22
+L24:
+write "ERROR: else"
+L22:
+write "=== Ciclos: esperado 6, 3, 1.5 ==="
+data#suma#int
+suma = 0
+principal_for_1_init:
+data#i#int
+i = 0
+principal_for_1_cond:
+t58 = i < 3
+if t58 goto principal_for_1_bloque
+goto principal_for_1_end
+principal_for_1_inc:
+t59 = i
+i = t59 + 1
+goto principal_for_1_cond
+principal_for_1_bloque:
+principal_for_2_init:
+data#j#int
+j = 0
+principal_for_2_cond:
+t60 = j < 4
+if t60 goto principal_for_2_bloque
+goto principal_for_2_end
+principal_for_2_inc:
+t61 = j
+j = t61 + 1
+goto principal_for_2_cond
+principal_for_2_bloque:
+t62 = j == 2
+ifFalse t62 goto L25
+goto principal_for_2_end
+L25:
+t63 = suma + 1
+suma = t63
+goto principal_for_2_inc
+principal_for_2_end:
+goto principal_for_1_inc
+principal_for_1_end:
+write suma
+data#vueltas#int
+vueltas = 0
 inicioWhile1:
-t28 = false λ _x40_
-ifFalse t28 goto salidaWhile1
-write _x503_
-write "4!!!!!!!!!!!!!!!!!"
-func1_for_1_init:
-data#numSS#int
-numSS = 0
-func1_for_1_cond:
-t29 = numSS < 7
-if t29 goto func1_for_1_bloque
-goto func1_for_1_end
-func1_for_1_inc:
-t30 = numSS
-numSS = t30 + 1
-goto func1_for_1_cond
-func1_for_1_bloque:
-write numSS
-goto func1_for_1_inc
-func1_for_1_end:
-write "4!!!!!!!!!!!!!!!!!"
+ifFalse true goto salidaWhile1
+t64 = vueltas
+vueltas = t64 + 1
+t65 = vueltas == 3
+ifFalse t65 goto L26
+goto salidaWhile1
+L26:
 goto inicioWhile1
 salidaWhile1:
-write "3****"
-goto L5
-L8:
-write "4****"
-L5:
-t31 = 444.555 < ff
-ifFalse t31 goto L10
-write "5****"
-goto L9
-L10:
-write "6****"
-L9:
-write "Hola mundo"
-t32 = -5.6 / ff
-t33 = letra
-param#letra#char t33
-param#'d'#char 'd'
-t34 = call func1, 2
-t35 = t32 * t34
-return t35
-func#end#func1#float
-func#begin#_func2_#int
-param#_b1_#float _b1_
-param#_i1_#int _i1_
-data#j#int
-return _i1_
-func#end#_func2_#int
-func#begin#_func3_#bool
-data#_b1_.2#string
-return true
-func#end#_func3_#bool
-func#begin#principal#void
-data#miChar#char
-miChar = '!'
-data#str1#string
-str1 = "Mi string 1"
-data#fl1#float
-fl1 = 56.6
-data#in1#int
-in1 = 10
-data#bl0#bool
-t36 = 6.7 != 8.9
-bl0 = t36
-data#_x50_.2#int[2]
-_x50_.2[0] = 4
-_x50_.2[1] = 5
-t37 = miChar
-param#miChar#char t37
-param#'e'#char 'e'
-t38 = call func1, 2
-t39 = t38 * 5.5
-if 0 < 0 goto L11
-if 0 >= 2 goto L11
-goto L12
-L11:
-halt
-L12:
-t40 = _x50_.2[0]
-t41 = in1 // t40
-param#t39#float t39
-param#t41#int t41
-t42 = call _func2_, 2
-t43 = 0 + t42
-t44 = t43 + 0
-in1 = t44
+write vueltas
+data#paso#float
+paso = 0.0
+inicioWhile2:
+t66 = paso < 1.5
+ifFalse t66 goto salidaWhile2
+t67 = paso + 0.5
+paso = t67
+goto inicioWhile2
+salidaWhile2:
+write paso
+write "=== Cadenas ==="
+param#out#saludo#string saludo
+call mostrarTexto, 1
+data#texto.2#string
+texto.2 = "Texto local"
+param#out#texto.2#string texto.2
+call mostrarTexto, 1
+texto.2 = "Texto actualizado"
+write texto.2
+write "FIN: prueba completada"
 func#end#principal#void

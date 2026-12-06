@@ -1,6 +1,8 @@
 package compiler;
 
 import java_cup.runtime.Symbol;
+import java.util.ArrayList;
+import java.util.List;
 
 %%
 
@@ -11,13 +13,26 @@ import java_cup.runtime.Symbol;
 %line
 %column
 %eofval{
+    if (yystate() == COMENTARIO_MULTILINEA) {
+        reportarError("¡", "Comentario multilínea sin cerrar",
+                      lineaInicioComentario, columnaInicioComentario);
+        yybegin(YYINITIAL);
+    }
     return new Symbol(sym.EOF, yyline + 1, yycolumn + 1);
 %eofval}
 
 %state COMENTARIO_MULTILINEA
 
 %{
+    public final List<ErrorCompilador> errores = new ArrayList<>();
     private int lineaInicioComentario = -1;
+    private int columnaInicioComentario = -1;
+
+    private void reportarError(String lexema, String descripcion, int linea, int columna) {
+        ErrorCompilador error = new ErrorCompilador("Léxico", lexema, descripcion, linea, columna);
+        errores.add(error);
+        System.err.println(error);
+    }
 
     private Symbol symbol(int type) {
         return new Symbol(
@@ -151,6 +166,7 @@ ESPACIO = [ \t\f\r\n]+
 <YYINITIAL>"¡" {
 
     lineaInicioComentario = yyline + 1;
+    columnaInicioComentario = yycolumn + 1;
 
     yybegin(COMENTARIO_MULTILINEA);
 }
@@ -318,16 +334,7 @@ ESPACIO = [ \t\f\r\n]+
 /* ------------  Error  ---------------- */
 
 <YYINITIAL>. {
-
-    System.err.println(
-            "Error léxico en línea "
-            + (yyline + 1)
-            + ", columna "
-            + (yycolumn + 1)
-            + ": carácter no reconocido '"
-            + yytext()
-            + "'"
-    );
+    reportarError(yytext(), "Carácter no reconocido", yyline + 1, yycolumn + 1);
 }
 
 /* ------------  Comentarios  ---------------- */

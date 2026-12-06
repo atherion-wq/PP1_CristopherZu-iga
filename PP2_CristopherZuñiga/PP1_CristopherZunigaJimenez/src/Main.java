@@ -24,16 +24,13 @@ public class Main {
         chooser.setDialogTitle("Selecciona tu archivo fuente");
 
 
-        chooser.setAcceptAllFileFilterUsed(false);
+        chooser.setAcceptAllFileFilterUsed(true);
         chooser.setFileFilter(new FileNameExtensionFilter("Archivos de texto (*.txt)", "txt"));
 
         int resultado = chooser.showOpenDialog(null);
 
         if (resultado == JFileChooser.APPROVE_OPTION) {
-            File archivo = chooser.getSelectedFile();
-            if (archivo.getName().toLowerCase().endsWith(".txt")) {
-                return archivo;
-            }
+            return chooser.getSelectedFile();
         }
         return null;
     }
@@ -251,6 +248,13 @@ public class Main {
         }
     }
 
+    static Path archivoMipsPara(Path fuente) {
+        String nombre = fuente.getFileName().toString();
+        int punto = nombre.lastIndexOf('.');
+        String base = punto > 0 ? nombre.substring(0, punto) : nombre;
+        return fuente.resolveSibling(base + ".asm");
+    }
+
     public static void main(String[] args) throws IOException {
 
         File archivo = pedirArchivoTxt();
@@ -266,7 +270,8 @@ public class Main {
         String archivoTokens = "tokens.txt";
 
         try (BufferedReader reader = Files.newBufferedReader(Path.of(archivoFuente))) {
-            Parser parser = new Parser(new Lexer(reader));
+            Lexer lexer = new Lexer(reader);
+            Parser parser = new Parser(lexer);
             Nodo programa = analizarYGenerarTokens(archivoFuente, archivoTokens, parser);
 
             if (programa != null) {
@@ -276,6 +281,8 @@ public class Main {
             if (!parser.errores.isEmpty()) {
                 parser.errores.forEach(System.err::println);
                 System.err.println("El archivo fuente contiene errores sintácticos.");
+            } else if (!lexer.errores.isEmpty()) {
+                System.err.println("El archivo fuente contiene errores léxicos; no se genera código.");
             } else if (programa == null) {
                 System.err.println("El parser no devolvió el árbol del programa.");
             } else {
@@ -288,6 +295,10 @@ public class Main {
                     List<String> instrucciones = GeneradorCodigoIntermedio.generar(programa);
                     Files.write(archivoIntermedio, instrucciones, StandardCharsets.UTF_8);
                     System.out.println("Código intermedio generado en " + archivoIntermedio.toAbsolutePath());
+                    Path archivoMips = archivoMipsPara(Path.of(archivoFuente));
+                    List<String> instruccionesMips = GeneradorMIPS.generar(instrucciones);
+                    Files.write(archivoMips, instruccionesMips, StandardCharsets.UTF_8);
+                    System.out.println("Código MIPS generado en " + archivoMips.toAbsolutePath());
                 } else {
                     erroresSemanticos.forEach(System.err::println);
                 }

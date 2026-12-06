@@ -1,8 +1,8 @@
 Compiladores e Interpretes
 2er semestre 2026
 Cristopher Zúñiga 2017166646
-Proyecto2
-03/10/2026
+Proyecto3
+06/12/2026
 Status: Bueno
 
-Nota: El proyecto se encuentra en una branch aparte llamada Proyecto 2 no es el main. 
+Nota: El proyecto se encuentra en una branch aparte llamada Proyecto 3, no en el main. 

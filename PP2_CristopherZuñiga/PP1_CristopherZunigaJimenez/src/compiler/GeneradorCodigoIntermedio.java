@@ -133,7 +133,7 @@ public final class GeneradorCodigoIntermedio {
             for (Nodo parametro : nodo.hijos.get(2).hijos) {
                 String tipo = parametro.hijos.get(0).texto;
                 String nombreParametro = declararNombre(parametro.hijos.get(1).texto);
-                declaracionesParametros.add("param#" + nombreParametro + "#" + tipo + " " + nombreParametro);
+                declaracionesParametros.add("param#in#" + nombreParametro + "#" + tipo + " " + nombreParametro);
             }
 
             instrucciones.add("func#begin#" + nombre + "#" + tipoRetorno);
@@ -156,7 +156,14 @@ public final class GeneradorCodigoIntermedio {
             Nodo expresion = nodo.hijos.get(i + 1);
             String nombreArgumento = expresion.clase == Nodo.Clase.IDENTIFICADOR
                     ? buscarNombre(expresion.texto) : argumento;
-            instrucciones.add("param#" + nombreArgumento + "#" + tipo + " " + argumento);
+            if (expresion.clase == Nodo.Clase.LITERAL_ENTERO
+                    || expresion.clase == Nodo.Clase.LITERAL_FLOTANTE
+                    || expresion.clase == Nodo.Clase.LITERAL_BOOLEANO
+                    || expresion.clase == Nodo.Clase.LITERAL_CHAR
+                    || expresion.clase == Nodo.Clase.LITERAL_CADENA) {
+                nombreArgumento = "literal" + (i + 1);
+            }
+            instrucciones.add("param#out#" + nombreArgumento + "#" + tipo + " " + argumento);
         }
         return "call " + nombre + ", " + argumentos.size();
     }
@@ -182,10 +189,27 @@ public final class GeneradorCodigoIntermedio {
             String nombre = buscarNombre(destino.texto);
             if (valor.clase == Nodo.Clase.LITERAL_ARREGLO) {
                 escribirElementos(nombre, generarValores(valor.hijos));
+            } else if (capacidadesArreglos.containsKey(nombre)) {
+                generarCopiaArreglo(nombre, buscarNombre(valor.texto));
             } else {
                 instrucciones.add(nombre + " = " + generarExpresion(valor));
             }
         }
+    }
+
+    /** Copia elementos sin compartir la memoria de ambos arreglos. */
+    private void generarCopiaArreglo(String destino, String origen) {
+        String indice = guardarEnTemporal("0");
+        String inicio = nuevaEtiqueta();
+        String fin = nuevaEtiqueta();
+        instrucciones.add(inicio + ":");
+        String condicion = guardarEnTemporal(indice + " < " + capacidadesArreglos.get(destino));
+        instrucciones.add("ifFalse " + condicion + " goto " + fin);
+        String elemento = guardarEnTemporal(origen + "[" + indice + "]");
+        instrucciones.add(destino + "[" + indice + "] = " + elemento);
+        instrucciones.add(indice + " = " + indice + " + 1");
+        instrucciones.add("goto " + inicio);
+        instrucciones.add(fin + ":");
     }
 
     private List<String> generarValores(List<Nodo> expresiones) {

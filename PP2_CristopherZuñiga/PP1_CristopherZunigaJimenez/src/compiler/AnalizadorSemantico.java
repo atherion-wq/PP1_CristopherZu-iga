@@ -87,6 +87,11 @@ public final class AnalizadorSemantico {
                 Nodo valor = nodo.hijos.get(1);
                 if (valor.clase == Nodo.Clase.LITERAL_ARREGLO) {
                     comprobarAsignacionArreglo(destino, valor);
+                } else if (destino.clase == Nodo.Clase.IDENTIFICADOR
+                        && valor.clase == Nodo.Clase.IDENTIFICADOR
+                        && encontrarVariableVisible(destino.texto) != null
+                        && encontrarVariableVisible(destino.texto).capacidad != null) {
+                    comprobarCopiaArreglo(destino, valor);
                 } else {
                     comprobarTipo(tipoDeExpresion(destino), valor);
                 }
@@ -260,6 +265,19 @@ public final class AnalizadorSemantico {
         comprobarLiteralArreglo(destino, literal, tipoElemento, variable.capacidad);
     }
 
+    private void comprobarCopiaArreglo(Nodo destino, Nodo origen) {
+        Variable receptor = buscarVariable(destino);
+        Variable fuente = buscarVariable(origen);
+        if (fuente == null) {
+            return;
+        }
+        if (fuente.capacidad == null || !receptor.tipo.equals(fuente.tipo)) {
+            error(origen, "La copia requiere arreglos del mismo tipo de elemento");
+        } else if (!receptor.capacidad.equals(fuente.capacidad)) {
+            error(origen, "La copia requiere arreglos de la misma capacidad");
+        }
+    }
+
     private void comprobarLiteralArreglo(Nodo nombre, Nodo literal, String tipoElemento, int capacidad) {
         if (capacidad > 0 && literal.hijos.size() > capacidad) {
             error(nombre, "El literal supera la capacidad del arreglo (" + capacidad + ")");
@@ -414,25 +432,18 @@ public final class AnalizadorSemantico {
             case "+":
             case "-":
             case "*":
-            case "/":
-                if (esNumerico(izquierdo) && esNumerico(derecho)) {
-                    if (expresion.texto.equals("/")) {
-                        if (izquierdo.equals("float") && derecho.equals("float") ){
-                            return "float";
-                        }
-                        error (expresion, "Division simple ocupa dos valores float");
-                        return null;
-
-                    }
-                    return izquierdo.equals("float") || derecho.equals("float") ? "float" : "int";
+                if (esNumerico(izquierdo) && izquierdo.equals(derecho)) {
+                    return izquierdo;
                 }
-                error(expresion, "El operador " + expresion.texto + " requiere operandos numéricos");
+                error(expresion, "El operador " + expresion.texto
+                        + " requiere dos operandos int o dos operandos float");
                 break;
+            case "/":
             case "//":
-                if (esNumerico(izquierdo) && esNumerico(derecho)) {
-                    return "int";
+                if (izquierdo.equals("float") && derecho.equals("float")) {
+                    return expresion.texto.equals("/") ? "float" : "int";
                 }
-                error(expresion, "El operador // requiere operandos numéricos");
+                error(expresion, "El operador " + expresion.texto + " requiere dos operandos float");
                 break;
             case "mod":
             case "pot":
